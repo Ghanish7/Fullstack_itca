@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    </head>
+    <body>
+        <script>
+            var studentName = "Ghanish";
+            alert(`outside no 1: ${studentName}`);
+            {
+                var studentName = "Shah";
+                alert(`inside level 1: ${studentName}`);
+                {
+                    alert(`inside level 2: ${studentName}`);
+                }
+                alert(`outside level 1: ${studentName}`);
+            }
+            alert(`outside no 1: ${studentName}`);
+        </script>
+    </body>
+</html>

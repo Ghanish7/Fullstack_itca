@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <script>
+            function sub(a,b){
+                let promiseob = new Promise(function(resolve,reject){
+                setTimeout(function(){
+                let sub = a-b;
+                console.log(`Inside setTimeout result: ${sub}`);
+                resolve(sub);
+            } ,5000);
+            });
+            return promiseob;
+        }
+        let resultpromiseob = sub(4,5);
+        resultpromiseob.then(function(result){
+        alert(`The subtraction is: ${result}`);
+       })
+       resultpromiseob.catch(function(error){
+        alert(`The operation failed and errors = ${error}`)
+     })  
+        </script>
+    </body>
+</html>

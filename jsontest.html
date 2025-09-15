@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <script>
+            let studentob = new Object();
+            studentob.name = "Ghanish"; studentob.age = 20; studentob.hobby = "cricket";
+            console.log(studentob);
+            //the line bellow will print the datatype of studentob
+            console.log(typeof(studentob));
+            //to convert javascript datatype to json , we use a function called JSON.stringify(<javascript_variable>)
+            let studentobjson = '{"name": "Ghanish","age": 20, "hobby": "cricket"}';
+            console.log(studentobjson);
+            console.log(typeof(studentobjson));
+            let convertedstudentob = JSON.parse(studentobjson);
+            console.log(convertedstudentob);
+            console.log(typeof(convertedstudentob));
+
+        </script>
+    </body>
+</html>

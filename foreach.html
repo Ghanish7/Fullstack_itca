@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    </head>
+    <body>
+        <button onclick="print()">print</button>
+        <script>
+            let students=["MS","dhoni",'ghanish'];
+            /*students.forEach(function(val,index){
+                alert(`val=${val} and index=${val,index}`)
+            })*/
+           let newstudents = students.map(function(val,index){
+            return val + " from GPREC ";
+           })
+           alert(newstudents);
+           let nos = [1,2,3,4];
+           let newnos = nos.map(function(no){
+            return no*no;
+           })
+           alert(newnos)
+        </script>
+    </body>
+</html>

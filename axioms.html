@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+<style>
+    #output{
+         border:2px solid rgb(12, 118, 224);
+         padding:10px;
+         border-radius:10px;
+    }
+    #loader{
+        height:500px;
+        background-repeat:no-repeat;
+        background-image: url("https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzRidjRncHczdTZmNnF1cGxhbXBnaThlcWp5b2dtdHp2amt0Nm95YyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/VxZnpCHtfBO9wXyqc7/giphy.gif");
+        display:none;
+    }
+</style>
+</head>
+<body>
+        <div id="loader"></div> <div id="output"></div>
+        <button onclick = "getjoke()"> Get Joke </button>
+        <script>
+            console.log(axios);
+            function getjoke(){
+                let promiseob= axios.get("https://official-joke-api.appspot.com/random_joke");
+                promiseob.then(function(result){
+                    console.log(result.data);
+                    document.querySelector("#output").innerHTML = result.data.setup;
+                })
+            }
+        </script>
+    </body>
+</html>

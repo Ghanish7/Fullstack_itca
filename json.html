@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <script>
+            let studentarray = ["Ghanish","Ashit","Shah"];
+            console.log(studentarray);
+            //the line bellow will print the datatype of studentob
+            console.log(typeof(studentarray));
+            //to convert javascript datatype to json , we use a function called JSON.stringify(<javascript_variable>)
+                let studentarrayjson = JSON.stringify(studentarray);
+                console.log(studentarrayjson);
+                console.log(typeof(studentarrayjson));
+                //to convert json datatype into javascript use : JSON.parse(<json_variable>)
+                let convertedstudentarray = JSON.parse(studentarrayjson);
+                console.log(convertedstudentarray);
+                console.log(typeof(convertedstudentarray));
+
+        </script>
+    </body>
+</html>

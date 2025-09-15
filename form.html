@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            form,#output{
+                border: 5px solid rgb(26, 121, 105);
+                padding: 10px;
+                margin: 10px;
+                width: 38%;
+            }
+            input{
+                border: 2px solid rgba(98, 204, 190, 0.647);
+                padding: 5px;
+                margin: 10px;
+                font-size: 20px;
+                display: block;
+            }
+            #submit{
+                margin:auto;
+                border-radius: 10px;
+                padding: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <form onsubmit="display(event)" action="https://www.google.com/">
+            <input type="text" name="name" placeholder="name" id="student-name">
+            <input type="number" name="age" placeholder="age" id="student-age">
+            <input type="submit" value="add student" id="submit">
+        </form>
+        <div id="output"></div>
+        <button onclick="displayStudents()">Display students</button>
+        <button onclick="clearAll()">clear all</button>
+        <script>
+            let nameob = document.querySelector("#student-name");
+            let ageob = document.querySelector("#student-age");
+            let students = [];
+            function clearAll(){
+            students = [];
+            displayStudents();
+        }
+            function display(){
+                //it stops default behavior
+                event.preventDefault();
+                alert(`name = ${nameob.value} and age= ${ageob.value}`);
+                //creating student object and then pushing the object in student array
+                let studentob = {
+                    name : nameob.value,
+                    age : ageob.value
+                }
+                students.push(studentob);
+                displayStudents();
+            }
+            function deleteStudent(i){
+                students.splice(i,1);
+                displayStudents();
+            }
+            function displayStudents(){
+                console.log(students);
+                let i;
+             let studenthtml= "";
+             for (i=0; i<students.length;i++){
+                studenthtml = studenthtml+`<div>Name: ${students[i].name}
+                    <button onclick="deleteStudent()"> delete </button> </div>`;
+                studenthtml = studenthtml+`<div>Age: ${students[i].age}</div>`;
+             }
+             document.querySelector("#output").innerHTML = studenthtml;
+            }
+            </script>
+    </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+<style>
+    #output{
+         border:2px solid rgb(12, 118, 224);
+         padding:10px;
+         border-radius:10px;
+    }
+    #loader{
+        height:500px;
+        background-repeat:no-repeat;
+        background-image: url("https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzRidjRncHczdTZmNnF1cGxhbXBnaThlcWp5b2dtdHp2amt0Nm95YyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/VxZnpCHtfBO9wXyqc7/giphy.gif");
+        display:none;
+
+    }
+</style>
+</head>
+<body>
+        <div id="loader"></div>
+        <div id="output"></div>
+        <script>
+            console.log(axios);
+            let loaderDiv=document.querySelector("#loader");
+            loaderDiv.style.display="block";
+            function randomNo(){
+                let promiseOb = new Promise(function(resolve,reject){
+                    setTimeout(function(){
+                        let no = Math.random()*10;
+                no = Math.ceil(no);
+                if(no>5){
+                    resolve(no);
+                }
+                else{
+                    reject(`no less than 5 actual number was ${no}`);
+                }
+                console.log(no);
+                    },7000);
+                });
+                return promiseOb;
+            }
+            let resultPromiseOb=randomNo();
+            resultPromiseOb.then(function(result){
+                document.querySelector('#output').innerHTML=`Operation success and no =${result}`
+            })
+            resultPromiseOb.catch(function(error){
+            document.querySelector('#output').innerHTML = error;
+            })
+            resultPromiseOb.finally(function(){
+                loaderDiv.style.display="none";
+            })
+
+        </script>
+    </body>
+</html>

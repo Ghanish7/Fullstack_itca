@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <script>
+            function outerFunction(param){
+                function innerfunc(input){
+                    return input*4;
+                }
+                return 'The result is ' + innerfunc(param);
+            }
+            alert(outerFunction(12));
+</script>
+    </body>
+</html>
