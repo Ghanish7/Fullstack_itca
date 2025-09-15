@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple E-Commerce</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+            padding: 20px;
+        }
+        form, #output {
+            border: 2px solid #1a7969;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            background: white;
+            width: 45%;
+        }
+        input, textarea {
+            border: 2px solid #62ccbe;
+            padding: 8px;
+            margin: 10px 0;
+            font-size: 16px;
+            display: block;
+            width: 90%;
+            border-radius: 5px;
+        }
+        #submit {
+            background: teal;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        #submit:hover {
+            background: #0f4d44;
+        }
+        .product-card {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0;
+            background: #f9f9f9;
+            width: fit-content;
+        }
+        img {
+            max-width: 150px;
+            border-radius: 10px;
+        }
+        button {
+            margin-top: 5px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #search {
+            padding: 8px;
+            font-size: 16px;
+            border: 2px solid #aaa;
+            border-radius: 5px;
+            width: 40%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple E-Commerce</h1>
+
+    <form onsubmit="addProduct(event)">
+        <input type="text" id="product-name" placeholder="Product Name" required>
+        <input id="product-desc" placeholder="Product Description" required>
+        <input type="number" id="product-price" placeholder="Product Price" required>
+        <input type="text" id="product-url" placeholder="Image URL" required>
+        <input type="submit" value="Add Product" id="submit">
+    </form>
+
+    <input type="text" id="search" placeholder="Search product by name..." oninput="searchProduct()">
+    <button onclick="resetSearch()">Reset</button>
+    <button onclick="clearAll()">Clear All</button>
+
+    
+    <div id="output"></div>
+
+    <script>
+        let products = [];
+        function displayProducts() {
+            let html = "";
+            for (let i = 0; i < products.length; i++) {
+                html += `
+                <div class="product-card">
+                    <h2>${products[i].name}</h2>
+                    <p>${products[i].desc}</p>
+                    <p><b>Price:</b> $${products[i].price}</p>
+                    <img src="${products[i].url}" alt="Product Image">
+                    <br>
+                    <button onclick="deleteProduct(${i})">Delete</button>
+                </div>
+                `;
+            }
+            document.querySelector("#output").innerHTML = html || "<p>No products available.</p>";
+        }
+
+        
+        function addProduct(event) {
+            event.preventDefault();
+
+            let name = document.querySelector("#product-name").value.trim();
+            let desc = document.querySelector("#product-desc").value.trim();
+            let price = document.querySelector("#product-price").value.trim();
+            let url = document.querySelector("#product-url").value.trim();
+
+            let product = { name, desc, price, url };
+            products.push(product);
+
+            displayProducts();
+            document.querySelector("#product-name").value = "";
+            document.querySelector("#product-desc").value = "";
+            document.querySelector("#product-price").value = "";
+            document.querySelector("#product-url").value = "";
+        }
+
+        function deleteProduct(i) {
+            products.splice(i, 1);
+            displayProducts();
+        }
+        function clearAll() {
+            products = [];
+            displayProducts();
+        }
+        function searchProduct() {
+            let text = document.querySelector("#search").value.toLowerCase();
+            let filtered = products
+                .map((p, index) => ({ ...p, index }))
+                .filter(p => p.name.toLowerCase().includes(text));
+
+            let html = "";
+            for (let i = 0; i < filtered.length; i++) {
+                html += `
+                <div class="product-card">
+                    <h2>${filtered[i].name}</h2>
+                    <p>${filtered[i].desc}</p>
+                    <p><b>Price:</b> $${filtered[i].price}</p>
+                    <img src="${filtered[i].url}" alt="Product Image">
+                    <br>
+                    <button onclick="deleteProduct(${filtered[i].index})">Delete</button>
+                </div>
+                `;
+            }
+            document.querySelector("#output").innerHTML = html || "<p>No matching products found.</p>";
+        }
+
+        function resetSearch() {
+            document.querySelector("#search").value = "";
+            displayProducts();
+        }
+    </script>
+</body>
+</html>
